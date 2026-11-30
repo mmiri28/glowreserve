@@ -26,6 +26,7 @@ export default function RegisterPage() {
     confirmPassword: "",
   });
   const [showPw, setShowPw] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const router = useRouter();
@@ -302,19 +303,25 @@ export default function RegisterPage() {
                     required minLength={8}
                     style={{ paddingRight: "3rem" }}
                   />
-                  <button type="button" onClick={() => setShowPw(!showPw)} style={{ position: "absolute", right: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--muted)", background: "none", border: "none", cursor: "pointer" }}>
+                  <button type="button" onClick={() => setShowPw(!showPw)} aria-pressed={showPw} aria-label={showPw ? "Hide password" : "Show password"} style={{ position: "absolute", right: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--muted)", background: "none", border: "none", cursor: "pointer" }}>
                     {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </Field>
               <Field label="Confirm Password" error={fieldErrors.confirmPassword}>
-                <input
-                  type="password" className="input-glow"
-                  placeholder="Repeat password"
-                  value={form.confirmPassword}
-                  onChange={e => update("confirmPassword", e.target.value)}
-                  required
-                />
+                <div style={{ position: "relative" }}>
+                  <input
+                    type={showConfirm ? "text" : "password"} className="input-glow"
+                    placeholder="Repeat password"
+                    value={form.confirmPassword}
+                    onChange={e => update("confirmPassword", e.target.value)}
+                    required
+                    style={{ paddingRight: "3rem" }}
+                  />
+                  <button type="button" onClick={() => setShowConfirm(!showConfirm)} aria-pressed={showConfirm} aria-label={showConfirm ? "Hide password" : "Show password"} style={{ position: "absolute", right: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--muted)", background: "none", border: "none", cursor: "pointer" }}>
+                    {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </Field>
             </div>
 

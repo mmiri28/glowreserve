@@ -12,6 +12,7 @@ function ResetContent() {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [showPw, setShowPw] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   // null = still checking; false = no valid reset session (link expired, used, or opened elsewhere).
@@ -106,16 +107,21 @@ function ResetContent() {
               placeholder="Min. 8 characters" value={password}
               onChange={(e) => setPassword(e.target.value)}
               required minLength={8} style={{ paddingRight: "3rem" }} />
-            <button type="button" onClick={() => setShowPw(!showPw)} style={{ position: "absolute", right: "1rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--muted)" }}>
+            <button type="button" onClick={() => setShowPw(!showPw)} aria-pressed={showPw} aria-label={showPw ? "Hide password" : "Show password"} style={{ position: "absolute", right: "1rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--muted)" }}>
               {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
         </div>
         <div>
           <label style={{ display: "block", fontSize: "0.875rem", fontWeight: "600", color: "var(--charcoal)", marginBottom: "0.5rem" }}>Confirm Password</label>
-          <input type="password" className="input-glow"
-            placeholder="Repeat password" value={confirm}
-            onChange={(e) => setConfirm(e.target.value)} required />
+          <div style={{ position: "relative" }}>
+            <input type={showConfirm ? "text" : "password"} className="input-glow"
+              placeholder="Repeat password" value={confirm}
+              onChange={(e) => setConfirm(e.target.value)} required style={{ paddingRight: "3rem" }} />
+            <button type="button" onClick={() => setShowConfirm(!showConfirm)} aria-pressed={showConfirm} aria-label={showConfirm ? "Hide password" : "Show password"} style={{ position: "absolute", right: "1rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--muted)" }}>
+              {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
         </div>
         <button type="submit" className="btn-gold" disabled={loading}
           style={{ width: "100%", justifyContent: "center", padding: "0.875rem", opacity: loading ? 0.75 : 1 }}>

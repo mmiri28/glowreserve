@@ -417,6 +417,8 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setShowPw(!showPw)}
+                    aria-pressed={showPw}
+                    aria-label={showPw ? "Hide password" : "Show password"}
                     style={{
                       position: "absolute",
                       right: "1rem",
